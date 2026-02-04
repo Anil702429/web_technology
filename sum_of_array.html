@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods Lab</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border: 2px solid #333; border-radius: 8px; width: 350px; box-shadow: 5px 5px 0px #888; }
+        input { width: 60%; padding: 8px; margin-bottom: 15px; border: 1px solid #ccc; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+        button { padding: 8px 12px; cursor: pointer; border: 1px solid #333; background: #eee; font-weight: bold; }
+        button:hover { background: #ddd; }
+        .output { margin-top: 20px; padding: 10px; border-top: 2px dashed #ccc; }
+        .array-display { color: #d9534f; font-size: 1.2rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <label>Enter Number </label>
+    <input type="number" id="numInput" placeholder="e.g. 30">
+
+    <div class="btn-group">
+        <button onclick="addItem()">Add to Array (Unshift)</button>
+        <button onclick="sumArray()">Sum of Array</button>
+        <button onclick="clearAll()">Cancel</button>
+        <button onclick="removeItem()">Remove item (Shift)</button>
+    </div>
+
+    <div class="output">
+        <p>Current Array: <span id="arrayLabel" class="array-display">[]</span></p>
+        <p id="sumLabel">Sum: 0</p>
+    </div>
+</div>
+
+<script>
+    let myArray = [];
+
+    function addItem() {
+        const val = document.getElementById('numInput').value;
+        if (val !== "") {
+            // unshift() adds the element to the BEGINNING of the array
+            myArray.unshift(Number(val));
+            updateUI();
+        }
+    }
+
+    function removeItem() {
+        // shift() removes the FIRST element of the array
+        myArray.shift();
+        updateUI();
+    }
+
+    function sumArray() {
+        const sum = myArray.reduce((a, b) => a + b, 0);
+        document.getElementById('sumLabel').innerText = "Sum: " + sum;
+    }
+
+    function clearAll() {
+        myArray = [];
+        updateUI();
+        document.getElementById('sumLabel').innerText = "Sum: 0";
+    }
+
+    function updateUI() {
+        document.getElementById('arrayLabel').innerText = JSON.stringify(myArray);
+        document.getElementById('numInput').value = "";
+        document.getElementById('numInput').focus();
+    }
+</script>
+
+</body>
+</html>

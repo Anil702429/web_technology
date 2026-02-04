@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Table</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      width: 320px;
+      border: 2px solid #000;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #output {
+      margin-top: 15px;
+      padding: 10px;
+      border: 1px solid #000;
+      min-height: 120px;
+      white-space: pre-line;
+      background: #fafafa;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <label>Enter Number</label>
+    <input type="number" id="num" value="6">
+
+    <button onclick="generateTable()">
+      Generate Multiplication Table into Array
+    </button>
+
+    <button onclick="displayTable()">
+      Display Table
+    </button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    let tableArray = [];
+
+    function generateTable() {
+      tableArray = [];
+      let n = Number(document.getElementById("num").value);
+
+      for (let i = 1; i <= 10; i++) {
+        tableArray.push(n + " x " + i + " = " + (n * i));
+      }
+
+      alert("Table stored in array!");
+    }
+
+    function displayTable() {
+      document.getElementById("output").innerText = tableArray.join("\n");
+    }
+  </script>
+
+</body>
+</html>

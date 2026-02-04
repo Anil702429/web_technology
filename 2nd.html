@@ -1,0 +1,65 @@
+<!-- javascript  math object -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- take input from user using  and check positive or negative or zero  -->
+    <div style="border: 2px solid black; width: 400px; padding: 15px">
+      <h1>check positive or negative or zero</h1>
+      <form action="">
+        <input type="number" id="num" placeholder="enter number" /><br /><br />
+        <button type="button" onclick="check()">check</button>
+      </form>
+    </div>
+
+    <!-- take array of number input from user  and find maximum number and minimum number  -->
+    <div style="border: 2px solid black; width: 400px; padding: 15px">
+      <h1>find maximum number and minimum number</h1>
+      <form action="">
+        <input type="text" id="num1" placeholder="enter numbers" /><br /><br />
+        <button type="button" onclick="findMaxMin()">check</button>
+      </form>
+    </div>
+
+    <!-- take input from user in degree and convert into radian -->
+    <div style="border: 2px solid black; width: 400px; padding: 15px">
+      <h1>convert degree into radian</h1>
+      <form action="">
+        <input type="number" id="num1" placeholder="enter number" /><br /><br />
+        <button type="button" onclick="convertDegreeToRadian()">check</button>
+      </form>
+    </div>
+    <script>
+      function check() {
+        let num = document.getElementById("num").value;
+        Math.sign(num) == 1
+          ? alert("positive")
+          : Math.sign(num) == -1
+            ? alert("negative")
+            : alert("zero");
+      }
+
+      function findMaxMin() {
+        let numbers = document.getElementById("num1").value;
+        let numArray = numbers.split(",").map(Number);
+        let maxNum = Math.max(...numArray);
+        let minNum = Math.min(...numArray);
+        alert(
+          "Maximum number is: " + maxNum + " and Minimum number is: " + minNum,
+        );
+      }
+
+      function convertDegreeToRadian() {
+        let degree = parseInt(document.getElementById("num1").value);
+        let radian = (degree * Math.PI) / 180;
+
+        alert("Radian value is: " + radian);
+      }
+    </script>
+  </body>
+</html>

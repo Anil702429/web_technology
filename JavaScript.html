@@ -1,0 +1,34 @@
+<!-- html and js code to check palindrome -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Palindrome Checker</h1>
+    <input type="text" id="inputString" placeholder="Enter a string" />
+    <button onclick="checkPalindrome()">Check</button>
+    <p id="result"></p>
+
+    <script>
+      function checkPalindrome() {
+        let str = document.getElementById("inputString").value;
+        let rev = "";
+        for (i = str.length - 1; i >= 0; i--) {
+          rev = rev + str.charAt(i);
+        }
+
+        if (str == rev) {
+          document.getElementById("result").innerHTML =
+            "The string is a palindrome";
+        } else {
+          document.getElementById("result").innerHTML =
+            "The string is not a palindrome";
+        }
+      }
+    </script>
+  </body>
+</html>

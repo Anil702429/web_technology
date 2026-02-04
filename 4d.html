@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- take input from user and push it to array and calculate sumof array -->
+    <div>
+        <form action="">
+            <input type="text" id="num" placeholder="Enter number"><br><br>
+            <button type="button" onclick="addNumber()">Add to Array</button><br><br>
+            <button type="button" onclick="calculateSum()">Calculate Sum</button>
+        </form>
+    </div>
+
+    <script>
+        let arr = [];
+        function addNumber() {
+            let num = document.getElementById("num").value;
+            arr.push(parseInt(num));
+            document.getElementById("num").value = "";
+        }
+
+        function calculateSum() {
+            let sum = arr.reduce((acc, curr) => acc + curr, 0);
+            alert("Sum of array is: " + sum);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!-- roll the dice -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>roll the dice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.6; }
+        }
+
+        .bg-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite;
+            font-size: 60px;
+        }
+
+        .shape:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .shape:nth-child(2) { top: 60%; left: 80%; animation-delay: 2s; }
+        .shape:nth-child(3) { top: 30%; right: 10%; animation-delay: 4s; }
+        .shape:nth-child(4) { bottom: 20%; left: 50%; animation-delay: 6s; }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ee7752, #e73c7e, #23a6d5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        input, button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 2px solid #23a6d5;
+            margin: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        input {
+            width: 120px;
+            text-align: center;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e73c7e;
+            box-shadow: 0 0 10px rgba(231, 60, 126, 0.5);
+        }
+
+        button {
+            background: linear-gradient(45deg, #ee7752, #e73c7e);
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(231, 60, 126, 0.5);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #diceIcon {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        @keyframes diceRoll {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+            50% { transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg) scale(1.1); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(1); }
+        }
+
+        .dice-rolling {
+            animation: diceRoll 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        #diceResult {
+            font-size: 24px;
+            font-weight: bold;
+            color: #23a6d5;
+            height: 30px;
+            margin: 15px 0;
+        }
+
+        #result {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+
+        #result.win {
+            color: #23d5ab;
+            animation: pulse 0.5s ease-out;
+        }
+
+        #result.lose {
+            color: #e73c7e;
+            animation: shake 0.5s ease-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape">🎲</div>
+        <div class="shape">🎲</div>
+        <div class="shape">🎲</div>
+        <div class="shape">🎲</div>
+    </div>
+    <div class="container">
+        <h1>🎲 Roll the Dice 🎲</h1>
+        <div>
+            <label>Enter number (1-6):</label><br>
+            <input type="number" id="userInput" min="1" max="6">
+        </div>
+        <svg id="diceIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <rect width="100" height="100" fill="#e73c7e" rx="10"/>
+            <circle cx="50" cy="50" r="15" fill="white"/>
+        </svg>
+        <p id="diceResult"></p>
+        <button id="rollButton">🎲 Roll Dice 🎲</button>
+        <p id="result"></p>
+    </div>
+   
+<script>
+    const diceFaces = {
+        1: '<rect width="100" height="100" fill="#e73c7e" rx="10"/><circle cx="50" cy="50" r="8" fill="white"/>',
+        2: '<rect width="100" height="100" fill="#ee7752" rx="10"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="70" cy="70" r="8" fill="white"/>',
+        3: '<rect width="100" height="100" fill="#23a6d5" rx="10"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="50" cy="50" r="8" fill="white"/><circle cx="70" cy="70" r="8" fill="white"/>',
+        4: '<rect width="100" height="100" fill="#23d5ab" rx="10"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="70" cy="30" r="8" fill="white"/><circle cx="30" cy="70" r="8" fill="white"/><circle cx="70" cy="70" r="8" fill="white"/>',
+        5: '<rect width="100" height="100" fill="#ffa500" rx="10"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="70" cy="30" r="8" fill="white"/><circle cx="50" cy="50" r="8" fill="white"/><circle cx="30" cy="70" r="8" fill="white"/><circle cx="70" cy="70" r="8" fill="white"/>',
+        6: '<rect width="100" height="100" fill="#9b59b6" rx="10"/><circle cx="30" cy="25" r="8" fill="white"/><circle cx="30" cy="50" r="8" fill="white"/><circle cx="30" cy="75" r="8" fill="white"/><circle cx="70" cy="25" r="8" fill="white"/><circle cx="70" cy="50" r="8" fill="white"/><circle cx="70" cy="75" r="8" fill="white"/>'
+    };
+
+    function updateDiceIcon(number) {
+        const diceIcon = document.getElementById('diceIcon');
+        diceIcon.innerHTML = diceFaces[number];
+    }
+
+    function rollDice() {
+        const diceIcon = document.getElementById('diceIcon');
+        const diceResultDisplay = document.getElementById('diceResult');
+        const resultDisplay = document.getElementById('result');
+        
+        diceIcon.classList.add('dice-rolling');
+        resultDisplay.textContent = '';
+        resultDisplay.className = '';
+        
+        const userInput = parseInt(document.getElementById('userInput').value);
+        const finalResult = Math.floor(Math.random() * 6) + 1;
+        
+        if (!userInput || userInput < 1 || userInput > 6) {
+            alert('Please enter a number between 1 and 6');
+            diceIcon.classList.remove('dice-rolling');
+            return;
+        }
+        
+        // Show cycling numbers while rolling
+        let currentNumber = 1;
+        const rollInterval = setInterval(() => {
+            updateDiceIcon(currentNumber);
+            diceResultDisplay.textContent = `${currentNumber}`;
+            currentNumber = currentNumber === 6 ? 1 : currentNumber + 1;
+        }, 80);
+        
+        setTimeout(() => {
+            clearInterval(rollInterval);
+            diceIcon.classList.remove('dice-rolling');
+            updateDiceIcon(finalResult);
+            diceResultDisplay.textContent = `Result: ${finalResult}`;
+
+            if (userInput === finalResult) {
+                resultDisplay.textContent = '🎉 Congratulations! You guessed correctly! 🎉';
+                resultDisplay.className = 'win';
+            } else {
+                resultDisplay.textContent = `❌ Sorry! You guessed ${userInput}, but got ${finalResult}. Try again!`;
+                resultDisplay.className = 'lose';
+            }
+        }, 600);
+    }
+
+    document.getElementById('rollButton').addEventListener('click', rollDice);
+</script>
+</body>
+</html>

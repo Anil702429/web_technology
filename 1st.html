@@ -1,0 +1,35 @@
+<!-- take input from the user and split it when clicked on button and display the result using loop-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+        <label for="inputText">Enter text:</label>
+        <input type="text" id="inputText" name="inputText"><br><br>
+
+        <label for="splitChar">Enter character to split by:</label>
+        <input type="text" id="splitChar" name="splitChar"><br><br>
+
+        <p id="output"></p>
+        <button type="button" onclick="splitText()">Split Text</button>
+    </form>
+
+    <script>
+       function splitText() {
+            let inputText = document.getElementById("inputText").value;
+            let splitChar = document.getElementById("splitChar").value;
+            let result = inputText.split(splitChar);
+            let output = document.getElementById("output");
+            output.innerHTML = "";
+            for (let i = 0; i < result.length; i++) {
+                output.innerHTML += result[i] + "<br>";
+            }
+        }
+    </script>
+</body>
+</html>
